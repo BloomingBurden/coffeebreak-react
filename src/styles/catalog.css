@@ -1,0 +1,198 @@
+.catalog { padding-block: clamp(3.1rem, 7.4vw, 7rem); }
+
+.catalog, .catalog__group { scroll-margin-top: calc(var(--header-height) + 1rem); }
+
+.catalog__title {
+  margin-bottom: clamp(1.4rem, 3.1vw, 2.7rem);
+  color: var(--brick);
+  font-family: var(--display);
+  font-size: clamp(3.65rem, 9.3vw, 8rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: .93;
+  text-transform: uppercase;
+}
+
+.catalog__group + .catalog__group { margin-top: clamp(3rem, 7vw, 6.7rem); }
+
+.catalog__group-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 2.4vw, 1.8rem);
+  margin-bottom: clamp(.85rem, 1.8vw, 1.55rem);
+}
+
+.catalog__heading {
+  flex: none;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 4vw, 3.7rem);
+  font-weight: 620;
+  letter-spacing: -.021em;
+  line-height: 1.1;
+}
+
+.catalog__rule { flex: 1; height: 1px; transform-origin: left; background: var(--brick); }
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.68rem, 1.85vw, 1.7rem);
+  list-style: none;
+}
+
+.coffee-card {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  --pack-paper: #e7b493;
+}
+
+.coffee-card[data-tone="coral"] { --pack-paper: #e9b3a6; }
+.coffee-card[data-tone="yellow"] { --pack-paper: #edcf87; }
+.coffee-card[data-tone="pine"] { --pack-paper: #bdc5a5; }
+.coffee-card[data-tone="sky"] { --pack-paper: #bdd3d9; }
+.coffee-card[data-tone="pink"] { --pack-paper: #dfadba; }
+.coffee-card[data-tone="green"] { --pack-paper: #c4cea1; }
+.coffee-card[data-tone="apricot"] { --pack-paper: #ecbd94; }
+
+.coffee-card__article { display: flex; height: 100%; flex-direction: column; }
+
+.coffee-card__art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.11;
+  color: var(--ink);
+  background: var(--pack-paper);
+  transition: background-color var(--response) var(--ease-out);
+}
+
+.coffee-card__art::before {
+  position: absolute;
+  inset: 9% 10% 12%;
+  border: 1px solid #261b1648;
+  border-radius: 100% 100% .2rem .2rem / 76% 76% .2rem .2rem;
+  content: '';
+  pointer-events: none;
+}
+
+.coffee-card__image {
+  position: absolute;
+  z-index: 2;
+  inset: 9% 8% auto;
+  width: 84%;
+  height: 82%;
+  object-fit: contain;
+  transform-origin: center 82%;
+  transition: transform var(--settle) var(--ease-out);
+}
+
+.coffee-card__ticket {
+  position: absolute;
+  z-index: 3;
+  inset: 32% 6% auto auto;
+  width: min(48%, 8.5rem);
+  padding: clamp(.48rem, 1vw, .88rem);
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  opacity: 0;
+  transform: translate(-37%, 13%) rotate(-8deg);
+  transition: transform var(--settle) var(--ease-out), opacity var(--response) ease-out;
+  pointer-events: none;
+}
+
+.coffee-card__ticket span { color: var(--brick); font-family: var(--display); font-weight: 650; font-size: .92rem; }
+
+.coffee-card__ticket p { margin-top: .28rem; font-size: clamp(.66rem, .95vw, .77rem); font-weight: 850; line-height: 1.34; }
+
+.coffee-card__weight {
+  position: absolute;
+  z-index: 3;
+  inset: auto auto clamp(.48rem, 1.05vw, .83rem) clamp(.48rem, 1.05vw, .83rem);
+  padding: .14rem .38rem;
+  border: 1px solid currentColor;
+  color: var(--ink);
+  background: var(--pack-paper);
+  font-size: clamp(.64rem, .84vw, .76rem);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.coffee-card__body { display: flex; flex: 1; flex-direction: column; padding-block: .82rem .7rem; }
+
+.coffee-card__process { color: var(--muted); font-size: clamp(.68rem, .97vw, .85rem); font-weight: 800; }
+
+.coffee-card__name {
+  margin-top: .28rem;
+  font-family: var(--display);
+  font-size: clamp(1.12rem, 2.1vw, 1.98rem);
+  font-weight: 650;
+  letter-spacing: -.017em;
+  line-height: 1.14;
+}
+
+.coffee-card__notes { margin-top: .43rem; color: var(--muted); font-size: clamp(.76rem, 1.02vw, .94rem); line-height: 1.42; }
+
+.coffee-card__purchase {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .35rem;
+  margin-top: auto;
+  padding-top: .88rem;
+}
+
+.coffee-card__price { color: var(--brick); font-size: clamp(.94rem, 1.6vw, 1.23rem); font-weight: 950; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.coffee-card__add {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .38rem .6rem;
+  border: 1px solid var(--brick);
+  border-radius: .18rem;
+  color: var(--brick);
+  background: transparent;
+  font-size: .78rem;
+  font-weight: 900;
+  transition: color var(--feedback), background-color var(--feedback), transform var(--response) var(--ease-out);
+}
+
+.coffee-card__add svg { flex: none; transition: transform var(--response) var(--ease-out); }
+
+.coffee-card__add:focus-visible { color: var(--cream); background: var(--brick); }
+
+@media (hover: hover) and (pointer: fine) {
+  .coffee-card:hover .coffee-card__art {
+    background-color: color-mix(in srgb, var(--pack-paper) 87%, #773614);
+  }
+
+  .coffee-card__add:hover { color: var(--cream); background: var(--brick); }
+}
+
+@media (min-width: 621px) and (prefers-reduced-motion: no-preference) {
+  .coffee-card:has(.coffee-card__add:focus-visible) .coffee-card__image { transform: translate(-18%, -5%) rotate(-7deg) scale(.96); }
+  .coffee-card:has(.coffee-card__add:focus-visible) .coffee-card__ticket { opacity: 1; transform: translate(0, 0) rotate(6deg); }
+}
+
+@media (min-width: 621px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .coffee-card:hover .coffee-card__image { transform: translate(-18%, -5%) rotate(-7deg) scale(.96); }
+  .coffee-card:hover .coffee-card__ticket { opacity: 1; transform: translate(0, 0) rotate(6deg); }
+  .coffee-card__add:hover svg { transform: rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coffee-card__add:active { transform: scale(.95); transition-duration: var(--feedback); }
+}
+
+@media (max-width: 920px) {
+  .catalog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .coffee-card__add-label { display: none; }
+  .coffee-card__body { padding-block: .67rem .55rem; }
+  .coffee-card__purchase { padding-top: .64rem; }
+}
